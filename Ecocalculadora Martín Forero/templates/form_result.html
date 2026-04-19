@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Solicitud enviada{% endblock %}
+{% block content %}
+
+
+    <div class="form-result">
+        <h2>¡Gracias, {{ name }}! Tu solicitud fue recibida.</h2>
+        
+       <p>Nombre: {{ name }}</p>
+       <p>Email:  {{ email }}</p>
+       <p>Dirección: {{ address }}</p>
+       <p>Fecha: {{ date }}</p>
+
+        <a href="{{ url_for('index') }}">Volver al inicio</a>
+    </div>
+    
+{# ──────────────────────────────────────────────────────────────────────
+   TAREA 6 · Mostrar los datos del formulario
+   ──────────────────────────────────────────────────────────────────────
+   En esta página tienes que mostrar la información que el usuario
+   escribió en el formulario.
+
+   Paso 1 — Estructura HTML
+   ─────────────────────────
+   Crea un contenedor principal. Puedes usar cualquier etiqueta semántica,
+   por ejemplo <section> o <div class="form-result">.
+
+   Paso 2 — Título
+   ─────────────────
+   Añade un <h2> con un mensaje de confirmación, por ejemplo:
+       «¡Gracias, {{ name }}! Tu solicitud fue recibida.»
+   Fíjate: {{  }} es la sintaxis de Jinja2 para mostrar el valor de
+   una variable dentro del HTML.
+
+   Paso 3 — Etiquetas de datos
+   ────────────────────────────
+   Muestra cada campo en su propia etiqueta HTML (<p>, <li>, etc.).
+   Sigue este patrón para cada variable:
+
+       <p>Nombre: {{ name }}</p>
+       <p>Email:  {{ email }}</p>
+       <p>Dirección: {{ address }}</p>
+       <p>Fecha: {{ date }}</p>
+
+   Las variables {{ ... }} deben coincidir exactamente con los nombres
+   que usaste en main.py al llamar a render_template().
+
+   Paso 4 — Enlace de vuelta
+   ──────────────────────────
+   Opcionalmente añade un enlace para volver al inicio:
+       <a href="{{ url_for('index') }}">Volver al inicio</a>
+────────────────────────────────────────────────────────────────────── #}
+
+{% endblock %}
